@@ -2,6 +2,8 @@
 
 A personal reading library web app built with Python and Streamlit. Search millions of books, keep track of what you're reading, rate and review what you've finished, and get AI book recommendations based on your own library.
 
+![The Discover page, with the best-rated books in each genre](screenshots/discover.png)
+
 ## Features
 
 - **Optional accounts:** anyone can browse, search and get recommendations as a guest. Create an account to keep your own private library.
@@ -12,6 +14,16 @@ A personal reading library web app built with Python and Streamlit. Search milli
 - **Ratings and reviews** in half-star steps for books you've started or finished.
 - **Options:** a yearly reading goal with a progress bar, password changes, and account deletion.
 - **SQLite storage**, so your library is saved between sessions.
+
+## Screenshots
+
+**Searching Open Library:**
+
+![Search results for Blake Crouch](screenshots/search.png)
+
+**AI recommendations, each with a reason and checked against Open Library:**
+
+![AI recommendations](screenshots/recommendations.png)
 
 ## How it works
 
@@ -61,6 +73,6 @@ Accounts and libraries are stored in `library.db`, and your API key in `.env`. B
 
 ## About this project
 
-I built this as a learning project to develop my programming skills. I wrote the `Book` and `Library` classes, the original JSON storage and its error handling myself. In later stages I used AI tools (Claude) to help write and review code, including the Streamlit interface, the Open Library and AI integration, and the SQLite storage, and reviewed each part so I can explain how it works.
+I built this as a learning project to develop my programming skills. I wrote the `Book` and `Library` classes, the original JSON storage and its error handling myself. In later stages I used AI tools (Claude) to help write and review much of the code, including the Streamlit interface and pages, the Open Library and AI integration, the SQLite storage and the accounts, and reviewed each part so I can explain how it works.
 
 Possible next steps: a hosted version, and smarter genre detection.
