@@ -47,7 +47,7 @@ python -m streamlit run website.py
 
 On Windows, activate the environment with `.venv\Scripts\activate` instead.
 
-Recommendations need an Anthropic API key. Create a file called `.env` in the project folder containing `ANTHROPIC_API_KEY=your-key`. Everything else works without one.
+Recommendations need an Anthropic API key. Create a file called `.env` in the project folder containing `ANTHROPIC_API_KEY=your-key`. Without one, the app still runs and the AI section is switched off.
 
 To try the classes and storage without the website, run `python -m examples.library_demo`. It uses its own `demo_library.db`, so it never touches your library.
 

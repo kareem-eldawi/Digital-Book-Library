@@ -75,12 +75,17 @@ def parse_suggestions(text):
     return suggestions
 
 
+def ai_available():
+    """True when an API key is set. Without one, the app hides the AI section."""
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
 def recommend_books(library, request="", count=5):
     """Ask the AI for recommendations, then confirm each one is a real book on Open Library.
 
     Returns search-result dictionaries (like catalogue.search_books) with an extra "reason" key.
     """
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    if not ai_available():
         raise RecommendationError("No API key found. Add ANTHROPIC_API_KEY to your .env file.")
 
     client = anthropic.Anthropic()

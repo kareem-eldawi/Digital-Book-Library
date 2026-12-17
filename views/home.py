@@ -4,7 +4,7 @@ import requests
 import streamlit as st
 
 from catalogue import browse_genre, search_books
-from recommend import RecommendationError, recommend_books
+from recommend import RecommendationError, ai_available, recommend_books
 from ui import get_library, is_signed_in, show_result_grid
 
 # The genre rows on this page: Open Library subject name -> heading shown
@@ -68,34 +68,43 @@ if results:
         st.session_state["results"] = []
         st.rerun()
 
+
 # --- AI recommendations, personalised from the library ---
-st.subheader("Recommended for you")
-if not is_signed_in():
-    st.caption("Describe what you'd like to read. Sign in to get suggestions based on your own library too.")
-with st.form("recommend_form"):
-    mood_col, ask_col = st.columns([4, 1], vertical_alignment="bottom")
-    mood = mood_col.text_input(
-        "What are you in the mood for? (optional)",
-        placeholder="e.g. a short mystery, or something like Dark Matter",
-    )
-    asked = ask_col.form_submit_button("Recommend", width="stretch")
+def show_recommendations():
+    """The AI form and its results. Only shown when an API key is set."""
+    if not is_signed_in():
+        st.caption("Describe what you'd like to read. Sign in to get suggestions based on your own library too.")
+    with st.form("recommend_form"):
+        mood_col, ask_col = st.columns([4, 1], vertical_alignment="bottom")
+        mood = mood_col.text_input(
+            "What are you in the mood for? (optional)",
+            placeholder="e.g. a short mystery, or something like Dark Matter",
+        )
+        asked = ask_col.form_submit_button("Recommend", width="stretch")
 
-if asked:
-    with st.spinner("Asking the AI, then checking each book on Open Library..."):
-        try:
-            st.session_state["recommendations"] = recommend_books(main_library, mood)
-            if not st.session_state["recommendations"]:
-                st.info("None of the suggestions could be confirmed on Open Library. Try again.")
-        except RecommendationError as error:
+    if asked:
+        with st.spinner("Asking the AI, then checking each book on Open Library..."):
+            try:
+                st.session_state["recommendations"] = recommend_books(main_library, mood)
+                if not st.session_state["recommendations"]:
+                    st.info("None of the suggestions could be confirmed on Open Library. Try again.")
+            except RecommendationError as error:
+                st.session_state["recommendations"] = []
+                st.error(str(error))
+
+    recommendations = st.session_state.get("recommendations", [])
+    if recommendations:
+        show_result_grid(recommendations, main_library, "rec")
+        if st.button("Clear recommendations"):
             st.session_state["recommendations"] = []
-            st.error(str(error))
+            st.rerun()
 
-recommendations = st.session_state.get("recommendations", [])
-if recommendations:
-    show_result_grid(recommendations, main_library, "rec")
-    if st.button("Clear recommendations"):
-        st.session_state["recommendations"] = []
-        st.rerun()
+
+st.subheader("Recommended for you")
+if ai_available():
+    show_recommendations()
+else:
+    st.caption("AI recommendations are switched off in this version of the app.")
 
 st.divider()
 
