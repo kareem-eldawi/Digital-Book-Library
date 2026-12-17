@@ -73,6 +73,6 @@ Accounts and libraries are stored in `library.db`, and your API key in `.env`. B
 
 ## About this project
 
-I built this as a learning project to develop my programming skills. I wrote the `Book` and `Library` classes, the original JSON storage and its error handling myself. In later stages I used AI tools (Claude) to help write and review much of the code, including the Streamlit interface and pages, the Open Library and AI integration, the SQLite storage and the accounts, and reviewed each part so I can explain how it works.
+I built this as a learning project to develop my programming skills. I wrote the `Book` and `Library` classes, the original JSON storage (later replaced by SQLite) and its error handling myself. In later stages I used AI tools (Claude) to help write and review much of the code, including the Streamlit interface and pages, the Open Library and AI integration, the SQLite storage and the accounts, and reviewed each part so I can explain how it works.
 
 Possible next steps: a hosted version, and smarter genre detection.
