@@ -73,6 +73,6 @@ Accounts and libraries are stored in `library.db`, and your API key in `.env`. B
 
 ## About this project
 
-I built this as a learning project to develop my programming skills. I wrote the `Book` and `Library` classes, the original JSON storage (later replaced by SQLite) and its error handling myself. In later stages I used AI tools (Claude) to help teach me and review code that involved concepts that I had not yet encountered.
+I built this as a learning project to develop my programming skills. I wrote the `Book` and `Library` classes, the original JSON storage (later replaced by SQLite) and its error handling myself. In later stages I used AI tools (Claude) to help teach me and review code that involved concepts I had not yet encountered.
 
 
